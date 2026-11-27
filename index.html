@@ -1,767 +1,153 @@
-
 <!DOCTYPE html>
 <html lang="uz">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>maktab20 — Kelajak ta’limi</title>
-
-  <style>
-    @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap');
-
-    * {
-      margin: 0;
-      padding: 0;
-      box-sizing: border-box;
-    }
-
-    html {
-      scroll-behavior: smooth;
-    }
-
-    body {
-      font-family: 'Inter', sans-serif;
-      background: #080b18;
-      color: white;
-      overflow-x: hidden;
-    }
-
-    :root {
-      --purple: #8b5cf6;
-      --blue: #38bdf8;
-      --muted: #a5b4cc;
-    }
-
-    .background {
-      position: fixed;
-      inset: 0;
-      z-index: -1;
-      overflow: hidden;
-      background:
-        radial-gradient(ellipse at 15% 20%, #31205d55, transparent 40%),
-        radial-gradient(ellipse at 85% 70%, #064e6a44, transparent 40%),
-        #080b18;
-    }
-
-    .orb {
-      position: absolute;
-      width: 350px;
-      height: 350px;
-      border-radius: 50%;
-      filter: blur(100px);
-      opacity: .25;
-      animation: float 12s ease-in-out infinite alternate;
-    }
-
-    .orb.one {
-      background: #7c3aed;
-      top: 10%;
-      left: -100px;
-    }
-
-    .orb.two {
-      background: #0284c7;
-      bottom: 5%;
-      right: -100px;
-      animation-delay: -5s;
-    }
-
-    @keyframes float {
-      from { transform: translate(0, 0); }
-      to { transform: translate(80px, 60px); }
-    }
-
-    header {
-      width: 100%;
-      padding: 22px 8%;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      position: relative;
-      z-index: 10;
-    }
-
-    .logo {
-      display: flex;
-      align-items: center;
-      gap: 12px;
-      font-size: 25px;
-      font-weight: 900;
-      letter-spacing: -1px;
-    }
-
-    .logo-icon {
-      width: 43px;
-      height: 43px;
-      border-radius: 14px;
-      display: grid;
-      place-items: center;
-      background: linear-gradient(135deg, #8b5cf6, #38bdf8);
-      box-shadow: 0 0 30px #8b5cf655;
-      font-size: 23px;
-    }
-
-    nav {
-      display: flex;
-      align-items: center;
-      gap: 32px;
-    }
-
-    nav a {
-      color: #cbd5e1;
-      text-decoration: none;
-      font-size: 14px;
-      transition: .3s;
-    }
-
-    nav a:hover {
-      color: white;
-    }
-
-    .nav-button {
-      padding: 12px 22px;
-      border-radius: 12px;
-      background: linear-gradient(135deg, #8b5cf6, #6366f1);
-      color: white;
-      text-decoration: none;
-      font-weight: 700;
-      font-size: 14px;
-      box-shadow: 0 8px 30px #8b5cf633;
-    }
-
-    .hero {
-      min-height: 620px;
-      padding: 70px 8% 100px;
-      display: grid;
-      grid-template-columns: 1.1fr .9fr;
-      align-items: center;
-      gap: 30px;
-    }
-
-    .badge {
-      display: inline-flex;
-      align-items: center;
-      gap: 9px;
-      padding: 10px 15px;
-      border: 1px solid #ffffff18;
-      background: #ffffff08;
-      border-radius: 50px;
-      color: #c4b5fd;
-      font-size: 12px;
-      font-weight: 700;
-      margin-bottom: 25px;
-    }
-
-    .badge span {
-      width: 7px;
-      height: 7px;
-      background: #34d399;
-      border-radius: 50%;
-      box-shadow: 0 0 12px #34d399;
-    }
-
-    h1 {
-      font-size: clamp(42px, 6vw, 78px);
-      line-height: 1.08;
-      letter-spacing: -4px;
-      font-weight: 900;
-      max-width: 700px;
-    }
-
-    .gradient-text {
-      background: linear-gradient(90deg, #a78bfa, #38bdf8);
-      -webkit-background-clip: text;
-      background-clip: text;
-      color: transparent;
-    }
-
-    .hero-text {
-      color: var(--muted);
-      font-size: 17px;
-      line-height: 1.8;
-      max-width: 520px;
-      margin: 25px 0 32px;
-    }
-
-    .hero-buttons {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 15px;
-    }
-
-    .primary-button,
-    .secondary-button {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      gap: 10px;
-      padding: 16px 24px;
-      border-radius: 14px;
-      text-decoration: none;
-      font-weight: 700;
-      transition: .3s;
-    }
-
-    .primary-button {
-      background: linear-gradient(135deg, #8b5cf6, #6366f1);
-      color: white;
-      box-shadow: 0 10px 35px #8b5cf644;
-    }
-
-    .secondary-button {
-      border: 1px solid #ffffff20;
-      color: white;
-      background: #ffffff08;
-    }
-
-    .primary-button:hover,
-    .secondary-button:hover {
-      transform: translateY(-4px);
-    }
-
-    .hero-visual {
-      height: 420px;
-      display: grid;
-      place-items: center;
-      perspective: 1000px;
-      position: relative;
-    }
-
-    .book-scene {
-      width: 260px;
-      height: 300px;
-      position: relative;
-      transform-style: preserve-3d;
-      transform: rotateY(-25deg) rotateX(12deg);
-      animation: bookFloat 5s ease-in-out infinite;
-    }
-
-    @keyframes bookFloat {
-      0%, 100% {
-        transform: rotateY(-25deg) rotateX(12deg) translateY(0);
-      }
-      50% {
-        transform: rotateY(-10deg) rotateX(5deg) translateY(-22px);
-      }
-    }
-
-    .book {
-      position: absolute;
-      width: 210px;
-      height: 270px;
-      border-radius: 10px 18px 18px 10px;
-      transform-style: preserve-3d;
-      box-shadow: 25px 30px 60px #0008;
-    }
-
-    .book.back {
-      background: linear-gradient(135deg, #0ea5e9, #2563eb);
-      transform: translateZ(-35px) translateX(30px) rotateY(8deg);
-    }
-
-    .book.middle {
-      background: linear-gradient(135deg, #a855f7, #6d28d9);
-      transform: translateZ(-15px) translateX(15px) rotateY(4deg);
-    }
-
-    .book.front {
-      background: linear-gradient(145deg, #8b5cf6, #4f46e5);
-      transform: translateZ(15px);
-      padding: 25px;
-      border: 1px solid #ffffff44;
-    }
-
-    .book.front::before {
-      content: "";
-      position: absolute;
-      left: 0;
-      top: 0;
-      bottom: 0;
-      width: 13px;
-      background: #ffffff22;
-      border-radius: 10px 0 0 10px;
-    }
-
-    .book-title {
-      font-size: 25px;
-      font-weight: 900;
-      line-height: 1.2;
-      margin-top: 20px;
-    }
-
-    .book-symbol {
-      font-size: 60px;
-      margin-top: 35px;
-      text-align: center;
-      filter: drop-shadow(0 10px 15px #0004);
-    }
-
-    .floating-card {
-      position: absolute;
-      padding: 15px 18px;
-      border: 1px solid #ffffff20;
-      border-radius: 16px;
-      background: #151b30cc;
-      backdrop-filter: blur(15px);
-      box-shadow: 0 15px 50px #0004;
-      animation: cardFloat 4s ease-in-out infinite;
-    }
-
-    .floating-card.top {
-      top: 45px;
-      right: 0;
-    }
-
-    .floating-card.bottom {
-      bottom: 35px;
-      left: 0;
-      animation-delay: -2s;
-    }
-
-    @keyframes cardFloat {
-      0%, 100% { transform: translateY(0); }
-      50% { transform: translateY(-12px); }
-    }
-
-    .floating-card strong {
-      display: block;
-      font-size: 14px;
-      margin-bottom: 5px;
-    }
-
-    .floating-card small {
-      color: var(--muted);
-      font-size: 11px;
-    }
-
-    .section {
-      padding: 80px 8%;
-    }
-
-    .section-heading {
-      text-align: center;
-      margin-bottom: 50px;
-    }
-
-    .section-heading h2 {
-      font-size: clamp(30px, 4vw, 48px);
-      font-weight: 900;
-      letter-spacing: -2px;
-    }
-
-    .section-heading p {
-      color: var(--muted);
-      margin-top: 15px;
-      line-height: 1.7;
-    }
-
-    .subjects {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 22px;
-    }
-
-    .subject-card {
-      padding: 30px;
-      border: 1px solid #ffffff15;
-      background: linear-gradient(145deg, #ffffff0c, #ffffff03);
-      border-radius: 24px;
-      transition: .35s;
-      position: relative;
-      overflow: hidden;
-    }
-
-    .subject-card:hover {
-      transform: translateY(-10px);
-      border-color: #8b5cf655;
-      box-shadow: 0 20px 60px #0003;
-    }
-
-    .subject-icon {
-      width: 65px;
-      height: 65px;
-      display: grid;
-      place-items: center;
-      border-radius: 20px;
-      font-size: 30px;
-      margin-bottom: 25px;
-      background: #8b5cf622;
-    }
-
-    .subject-card h3 {
-      font-size: 21px;
-      margin-bottom: 12px;
-    }
-
-    .subject-card p {
-      color: var(--muted);
-      font-size: 14px;
-      line-height: 1.7;
-      margin-bottom: 25px;
-    }
-
-    .subject-card a {
-      color: #a78bfa;
-      text-decoration: none;
-      font-size: 13px;
-      font-weight: 700;
-    }
-
-    .features {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 20px;
-    }
-
-    .feature {
-      text-align: center;
-      padding: 35px 20px;
-      border-radius: 22px;
-      background: #ffffff06;
-      border: 1px solid #ffffff12;
-    }
-
-    .feature-icon {
-      font-size: 35px;
-      margin-bottom: 18px;
-    }
-
-    .feature h3 {
-      margin-bottom: 12px;
-    }
-
-    .feature p {
-      color: var(--muted);
-      font-size: 13px;
-      line-height: 1.7;
-    }
-
-    .cta {
-      margin: 40px 8% 100px;
-      padding: 65px 30px;
-      text-align: center;
-      border-radius: 30px;
-      border: 1px solid #ffffff18;
-      background:
-        radial-gradient(ellipse at top, #8b5cf633, transparent 65%),
-        #ffffff06;
-    }
-
-    .cta h2 {
-      font-size: clamp(30px, 4vw, 48px);
-      font-weight: 900;
-      margin-bottom: 20px;
-    }
-
-    .cta p {
-      color: var(--muted);
-      margin-bottom: 30px;
-      line-height: 1.7;
-    }
-
-    footer {
-      border-top: 1px solid #ffffff12;
-      padding: 30px 8%;
-      display: flex;
-      justify-content: space-between;
-      gap: 20px;
-      flex-wrap: wrap;
-      color: var(--muted);
-      font-size: 13px;
-    }
-
-    footer strong {
-      color: white;
-    }
-
-    .reveal {
-      opacity: 0;
-      transform: translateY(30px);
-      transition: opacity .8s, transform .8s;
-    }
-
-    .reveal.show {
-      opacity: 1;
-      transform: translateY(0);
-    }
-
-    @media (max-width: 900px) {
-      .hero {
-        grid-template-columns: 1fr;
-        text-align: center;
-        padding-top: 50px;
-      }
-
-      .hero-text {
-        margin-left: auto;
-        margin-right: auto;
-      }
-
-      .hero-buttons {
-        justify-content: center;
-      }
-
-      .hero-visual {
-        height: 380px;
-      }
-
-      .subjects,
-      .features {
-        grid-template-columns: repeat(2, 1fr);
-      }
-
-      nav {
-        gap: 15px;
-      }
-    }
-
-    @media (max-width: 600px) {
-      header {
-        padding: 18px 5%;
-      }
-
-      .logo {
-        font-size: 21px;
-      }
-
-      nav a:not(.nav-button) {
-        display: none;
-      }
-
-      .hero {
-        padding: 50px 5% 70px;
-      }
-
-      h1 {
-        letter-spacing: -2px;
-      }
-
-      .hero-text {
-        font-size: 15px;
-      }
-
-      .hero-visual {
-        transform: scale(.85);
-        margin: -20px 0;
-      }
-
-      .section {
-        padding: 60px 5%;
-      }
-
-      .subjects,
-      .features {
-        grid-template-columns: 1fr;
-      }
-
-      .cta {
-        margin: 20px 5% 70px;
-      }
-
-      footer {
-        padding: 25px 5%;
-      }
-    }
-  </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>maktab20 — Bilim platformasi</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap');
+:root{--bg:#080b18;--panel:#12182b;--line:#ffffff18;--text:#f8fafc;--muted:#a5b4cc;--purple:#8b5cf6;--blue:#38bdf8;--green:#22c55e;--red:#ef4444}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:Inter,system-ui,sans-serif;background:radial-gradient(ellipse at 15% 10%,#31205d55,transparent 40%),radial-gradient(ellipse at 85% 70%,#064e6a44,transparent 40%),var(--bg);color:var(--text);min-height:100vh}
+header{display:flex;justify-content:space-between;align-items:center;padding:22px 7%;border-bottom:1px solid var(--line);position:sticky;top:0;background:#080b18dd;backdrop-filter:blur(15px);z-index:5}
+.logo{font-size:24px;font-weight:900;display:flex;align-items:center;gap:10px}.logo-icon{background:linear-gradient(135deg,var(--purple),var(--blue));border-radius:13px;padding:9px;font-size:20px}
+.header-link{color:#c4b5fd;text-decoration:none;font-size:14px;font-weight:700}
+main{max-width:1150px;margin:auto;padding:55px 24px 90px}
+.hero{text-align:center;margin-bottom:50px}.eyebrow{display:inline-block;color:#c4b5fd;background:#8b5cf622;border:1px solid #8b5cf644;border-radius:30px;padding:9px 15px;font-size:12px;font-weight:800;margin-bottom:20px}
+h1{font-size:clamp(36px,6vw,66px);letter-spacing:-3px;line-height:1.1;margin-bottom:18px}.gradient{background:linear-gradient(90deg,#a78bfa,#38bdf8);background-clip:text;color:transparent}
+.hero p{max-width:650px;margin:auto;color:var(--muted);line-height:1.8}
+.section-title{font-size:28px;font-weight:800;margin-bottom:20px;letter-spacing:-1px}
+.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.card{background:linear-gradient(145deg,#ffffff0d,#ffffff04);border:1px solid var(--line);border-radius:22px;padding:25px;transition:.25s;display:flex;flex-direction:column;min-height:220px}
+.card:hover{transform:translateY(-6px);border-color:#8b5cf655;box-shadow:0 20px 50px #0003}
+.icon{font-size:35px;margin-bottom:18px}.card h3{font-size:19px;margin-bottom:10px}.card p{color:var(--muted);font-size:13px;line-height:1.7;margin-bottom:20px;flex:1}
+button{font:inherit;cursor:pointer;border:0}
+.start{background:linear-gradient(135deg,var(--purple),#6366f1);color:white;padding:12px 17px;border-radius:12px;font-weight:800;font-size:13px;transition:.2s}
+.start:hover{filter:brightness(1.12);transform:translateY(-2px)}
+.quiz{display:none;margin-top:35px;background:#101629;border:1px solid var(--line);border-radius:25px;padding:clamp(20px,4vw,38px);box-shadow:0 25px 80px #0003}
+.quiz.active{display:block;animation:appear .35s ease}
+@keyframes appear{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:translateY(0)}}
+.quiz-top{display:flex;justify-content:space-between;align-items:center;gap:15px;flex-wrap:wrap;margin-bottom:18px}
+.quiz-name{font-size:20px;font-weight:800}.counter{color:var(--muted);font-size:13px;font-weight:700}
+.progress{height:8px;background:#ffffff12;border-radius:10px;overflow:hidden;margin-bottom:28px}.progress-fill{height:100%;width:0;background:linear-gradient(90deg,var(--purple),var(--blue));transition:width .3s}
+.question{font-size:clamp(20px,3vw,29px);line-height:1.5;font-weight:800;margin-bottom:24px}
+.answers{display:grid;gap:12px}
+.answer{display:flex;align-items:center;gap:14px;text-align:left;padding:16px 18px;border:1px solid #ffffff20;border-radius:15px;background:#ffffff05;color:white;transition:.18s;font-size:15px}
+.answer:hover:not(:disabled){background:#ffffff10;border-color:#a78bfa}
+.letter{display:grid;place-items:center;width:35px;height:35px;flex-shrink:0;border-radius:10px;background:#ffffff12;font-weight:900;color:#cbd5e1}
+.answer.correct{background:#16a34a20;border-color:#22c55e;color:#dcfce7}
+.answer.correct .letter{background:#22c55e;color:#052e16}
+.answer.wrong{background:#ef444420;border-color:#ef4444;color:#fee2e2}
+.answer.wrong .letter{background:#ef4444;color:white}
+.answer:disabled{cursor:default}
+.feedback{min-height:28px;margin-top:18px;font-weight:800;font-size:14px}
+.feedback.good{color:#4ade80}.feedback.bad{color:#fca5a5}
+.quiz-actions{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-top:18px}
+.secondary{padding:12px 17px;border:1px solid #ffffff22;border-radius:12px;background:#ffffff08;color:white;font-weight:700}
+.result{text-align:center;padding:25px 0}.result-icon{font-size:60px;margin-bottom:15px}.result h2{font-size:32px;margin-bottom:12px}.result p{color:var(--muted);line-height:1.8;margin-bottom:22px}
+footer{text-align:center;padding:25px;border-top:1px solid var(--line);color:var(--muted);font-size:13px}
+@media(max-width:850px){.cards{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:560px){header{padding:16px 5%}.logo{font-size:20px}main{padding:40px 16px 70px}.cards{grid-template-columns:1fr}.card{min-height:190px}.quiz{padding:20px 16px}.answer{padding:13px}.section-title{font-size:24px}}
+</style>
 </head>
-
 <body>
-
-  <div class="background">
-    <div class="orb one"></div>
-    <div class="orb two"></div>
-  </div>
-
-  <header>
-    <div class="logo">
-      <div class="logo-icon">🎓</div>
-      maktab20
+<header>
+  <div class="logo"><span class="logo-icon">🎓</span> maktab20</div>
+  <a class="header-link" href="#subjects">Testlarni boshlash →</a>
+</header>
+<main>
+  <section class="hero">
+    <div class="eyebrow">✦ BILIM • HAMKORLIK • KELAJAK</div>
+    <h1>Bilim bilan <span class="gradient">kelajakni</span> yarat!</h1>
+    <p>Fan tanla, 20 ta savolga javob ber va natijangni bilib ol. Har bir savolda A, B yoki C variantini tanla.</p>
+  </section>
+  <section id="subjects">
+    <h2 class="section-title">📚 Fanlar bo‘yicha testlar</h2>
+    <div class="cards" id="subjectCards"></div>
+  </section>
+  <section class="quiz" id="quiz" aria-live="polite">
+    <div class="quiz-top">
+      <div class="quiz-name" id="quizName">Test</div>
+      <div class="counter" id="counter">1 / 20</div>
     </div>
-
-    <nav>
-      <a href="#home">Bosh sahifa</a>
-      <a href="#subjects">Fanlar</a>
-      <a href="#features">Imkoniyatlar</a>
-      <a href="#subjects" class="nav-button">Boshlash →</a>
-    </nav>
-  </header>
-
-  <main>
-    <section class="hero" id="home">
-
-      <div class="hero-content">
-        <div class="badge">
-          <span></span>
-          KELAJAK TA’LIMI BOSHLANDI
-        </div>
-
-        <h1>
-          Bilim bilan
-          <span class="gradient-text">kelajakni</span>
-          yarat!
-        </h1>
-
-        <p class="hero-text">
-          maktab20 — bilim olishni qiziqarli, zamonaviy
-          va oson qiladigan yangi avlod ta’lim platformasi.
-          O‘rgan, sinab ko‘r va o‘z imkoniyatlaringni kashf et!
-        </p>
-
-        <div class="hero-buttons">
-          <a href="#subjects" class="primary-button">
-            O‘rganishni boshlash →
-          </a>
-
-          <a href="#features" class="secondary-button">
-            ✨ Imkoniyatlar
-          </a>
-        </div>
+    <div class="progress"><div class="progress-fill" id="progressFill"></div></div>
+    <div id="quizContent">
+      <div class="question" id="question"></div>
+      <div class="answers" id="answers"></div>
+      <div class="feedback" id="feedback"></div>
+      <div class="quiz-actions">
+        <button class="secondary" id="quitBtn">← Fanlarga qaytish</button>
+        <button class="start" id="nextBtn" disabled>Keyingi savol →</button>
       </div>
-
-      <div class="hero-visual">
-        <div class="book-scene">
-          <div class="book back"></div>
-          <div class="book middle"></div>
-
-          <div class="book front">
-            <div style="font-size:12px;font-weight:700;opacity:.8">
-              MAKTAB20
-            </div>
-
-            <div class="book-title">
-              BILIM<br>
-              KELAJAK<br>
-              DEMAKDIR
-            </div>
-
-            <div class="book-symbol">📚</div>
-          </div>
-        </div>
-
-        <div class="floating-card top">
-          <strong>🧠 Yangi bilimlar</strong>
-          <small>Har kuni rivojlan</small>
-        </div>
-
-        <div class="floating-card bottom">
-          <strong>🚀 Kelajak sari</strong>
-          <small>O‘z maqsadingga erish</small>
-        </div>
-      </div>
-
-    </section>
-
-    <section class="section" id="subjects">
-      <div class="section-heading reveal">
-        <h2>Bilim olamiga <span class="gradient-text">xush kelibsan</span></h2>
-        <p>O‘zingga yoqqan fanni tanla va o‘rganishni boshlagin.</p>
-      </div>
-
-      <div class="subjects">
-
-        <div class="subject-card reveal">
-          <div class="subject-icon">📐</div>
-          <h3>Matematika</h3>
-          <p>Misollar, masalalar va mantiqiy fikrlash orqali bilimlaringni rivojlantir.</p>
-          <a href="#features">Tez orada →</a>
-        </div>
-
-        <div class="subject-card reveal">
-          <div class="subject-icon">📖</div>
-          <h3>Ona tili</h3>
-          <p>Grammatika, imlo va adabiyot olamini yanada chuqurroq o‘rgan.</p>
-          <a href="#features">Tez orada →</a>
-        </div>
-
-        <div class="subject-card reveal">
-          <div class="subject-icon">🌍</div>
-          <h3>Ingliz tili</h3>
-          <p>Yangi so‘zlar va qiziqarli mashqlar bilan ingliz tilini o‘rgan.</p>
-          <a href="#features">Tez orada →</a>
-        </div>
-
-        <div class="subject-card reveal">
-          <div class="subject-icon">💻</div>
-          <h3>Informatika</h3>
-          <p>Kompyuter, dasturlash va texnologiyalar sirlarini kashf et.</p>
-          <a href="#features">Tez orada →</a>
-        </div>
-
-        <div class="subject-card reveal">
-          <div class="subject-icon">🧪</div>
-          <h3>Tabiiy fanlar</h3>
-          <p>Tabiat, fizika va kimyo orqali dunyoni yaxshiroq tushun.</p>
-          <a href="#features">Tez orada →</a>
-        </div>
-
-        <div class="subject-card reveal">
-          <div class="subject-icon">🎯</div>
-          <h3>Bilim testlari</h3>
-          <p>O‘z bilimingni sinab ko‘r va yangi natijalarga erish.</p>
-          <a href="#features">Tez orada →</a>
-        </div>
-
-      </div>
-    </section>
-
-    <section class="section" id="features">
-      <div class="section-heading reveal">
-        <h2>Nega <span class="gradient-text">maktab20?</span></h2>
-        <p>Ta’limni yangi darajaga olib chiqadigan imkoniyatlar.</p>
-      </div>
-
-      <div class="features">
-
-        <div class="feature reveal">
-          <div class="feature-icon">🌌</div>
-          <h3>Zamonaviy dizayn</h3>
-          <p>3D ko‘rinish va animatsiyalar bilan yangi ta’lim tajribasi.</p>
-        </div>
-
-        <div class="feature reveal">
-          <div class="feature-icon">📱</div>
-          <h3>Har qanday qurilma</h3>
-          <p>Telefon, planshet va kompyuterda qulay foydalanish.</p>
-        </div>
-
-        <div class="feature reveal">
-          <div class="feature-icon">⚡</div>
-          <h3>Oson foydalanish</h3>
-          <p>Oddiy va tushunarli interfeys orqali bilim olish.</p>
-        </div>
-
-      </div>
-    </section>
-
-    <section class="cta reveal">
-      <h2>Kelajagingni <span class="gradient-text">bugun yarat!</span></h2>
-      <p>Bilim olish sari birinchi qadamingni maktab20 bilan boshlagin.</p>
-      <a href="#subjects" class="primary-button">
-        Fanlarni ko‘rish →
-      </a>
-    </section>
-  </main>
-
-  <footer>
-    <div><strong>🎓 maktab20</strong> — Kelajak ta’limi</div>
-    <div>© 2026 maktab20. Barcha huquqlar himoyalangan.</div>
-  </footer>
-
-  <script>
-    const observer = new IntersectionObserver((entries) => {
-      entries.forEach(entry => {
-        if (entry.isIntersecting) {
-          entry.target.classList.add('show');
-        }
-      });
-    }, {
-      threshold: 0.15
-    });
-
-    document.querySelectorAll('.reveal').forEach(element => {
-      observer.observe(element);
-    });
-  </script>
-
+    </div>
+    <div class="result" id="result" hidden></div>
+  </section>
+</main>
+<footer>© 2026 maktab20 — Kelajak ta’limi</footer>
+<script>
+const questionBank = {"math": [["12 + 8 = ?", ["18", "20", "22"], 1], ["7 × 6 = ?", ["42", "36", "48"], 0], ["81 ÷ 9 = ?", ["8", "9", "7"], 1], ["15 − 7 = ?", ["9", "8", "7"], 1], ["5² = ?", ["10", "25", "15"], 1], ["1/2 + 1/2 = ?", ["1", "2", "1/4"], 0], ["Perimetri 4 sm bo‘lgan kvadratning bir tomoni?", ["1 sm", "2 sm", "4 sm"], 0], ["100 ning 25% i nechaga teng?", ["20", "25", "40"], 1], ["3 × (4 + 2) = ?", ["18", "14", "24"], 0], ["Eng kichik tub son?", ["1", "2", "3"], 1], ["0,5 kasrining oddiy kasr ko‘rinishi?", ["1/5", "1/2", "5/10"], 1], ["144 ning kvadrat ildizi?", ["12", "14", "16"], 0], ["2³ = ?", ["6", "8", "9"], 1], ["Bir soat necha daqiqa?", ["60", "100", "30"], 0], ["Uchburchak ichki burchaklari yig‘indisi?", ["90°", "180°", "360°"], 1], ["10 va 15 ning EKUBi?", ["5", "10", "15"], 0], ["9 × 9 = ?", ["72", "81", "99"], 1], ["x + 4 = 10 bo‘lsa, x = ?", ["4", "5", "6"], 2], ["1 kilometr necha metr?", ["100", "1000", "10 000"], 1], ["To‘g‘ri to‘rtburchak yuzi formulasi?", ["a+b", "2(a+b)", "a×b"], 2]], "uzbek": [["O‘zbek tilida nechta unli harf bor?", ["6", "7", "8"], 0], ["Qaysi so‘z ot turkumiga kiradi?", ["yugurdi", "kitob", "chiroyli"], 1], ["“Go‘zal” so‘zining ma’nodoshini toping.", ["xunuk", "chiroyli", "baland"], 1], ["“Katta” so‘zining zid ma’nolisi?", ["ulkan", "kichik", "uzun"], 1], ["Fe’l nimani bildiradi?", ["harakat yoki holatni", "belgini", "miqdorni"], 0], ["“Men maktabga bordim.” gapida fe’l?", ["men", "maktabga", "bordim"], 2], ["Qaysi biri sifat?", ["qizil", "yetti", "o‘qidi"], 0], ["Ko‘plik qo‘shimchasini toping.", ["-lar", "-ning", "-ga"], 0], ["“Tez” so‘zining ma’nodoshi?", ["sekin", "shiddat bilan", "og‘ir"], 1], ["Qaysi so‘z ravish?", ["bugun", "daraxt", "yashil"], 0], ["“O‘quvchi” so‘zining o‘zagi?", ["o‘quv", "o‘qi", "chi"], 1], ["So‘roq gap oxirida ko‘pincha qaysi belgi qo‘yiladi?", [".", "?", "!"], 1], ["Qaysi biri olmosh?", ["men", "uy", "yaxshi"], 0], ["“Kitobni” so‘zidagi kelishik qo‘shimchasi?", ["-ni", "-ob", "-kit"], 0], ["Qaysi so‘z qo‘shma so‘z?", ["oshxona", "gul", "suv"], 0], ["“Yozuvchi” so‘zi qaysi so‘z turkumidan yasalgan?", ["otdan", "fe’ldan", "sifatdan"], 1], ["Qaysi biri undov gap?", ["Bugun havo yaxshi.", "Voy, qanday go‘zal!", "Sen keldingmi?"], 1], ["“Oq” so‘zining zid ma’nolisi?", ["qora", "toza", "yorug‘"], 0], ["Qaysi gapda ega bor?", ["Bahor keldi.", "Keldi.", "Yugurmoqda."], 0], ["Maqolni davom ettiring: “Bilim — ...”", ["boylik", "daraxt", "yo‘l"], 0]], "english": [["“Book” so‘zining tarjimasi?", ["kitob", "qalam", "daftar"], 0], ["“Apple” nima?", ["olma", "apelsin", "uzum"], 0], ["“Good morning” tarjimasi?", ["Xayrli tong", "Xayrli tun", "Rahmat"], 0], ["“I ___ a student.”", ["am", "is", "are"], 0], ["“She ___ happy.”", ["am", "are", "is"], 2], ["“Cat” so‘zining ko‘pligi?", ["cats", "cates", "caties"], 0], ["“Big” so‘zining antonimi?", ["large", "small", "tall"], 1], ["“Go” fe’lining o‘tgan zamon shakli?", ["goed", "went", "gone"], 1], ["“We” olmoshi tarjimasi?", ["men", "ular", "biz"], 2], ["“Red” qanday rang?", ["qizil", "ko‘k", "yashil"], 0], ["“Teacher” tarjimasi?", ["shifokor", "o‘qituvchi", "haydovchi"], 1], ["“There ___ two pens.”", ["is", "are", "am"], 1], ["“Child” so‘zining ko‘pligi?", ["childs", "children", "childes"], 1], ["“Thank you” tarjimasi?", ["Iltimos", "Kechirasiz", "Rahmat"], 2], ["“Monday” haftaning qaysi kuni?", ["Dushanba", "Juma", "Yakshanba"], 0], ["“Water” tarjimasi?", ["suv", "olov", "havo"], 0], ["“He plays” qaysi zamon?", ["Present Simple", "Past Simple", "Future Simple"], 0], ["“Beautiful” tarjimasi?", ["chiroyli", "tez", "qiyin"], 0], ["“Can” modal fe’li ko‘pincha nimani bildiradi?", ["qobiliyat/imkon", "o‘tgan vaqt", "rang"], 0], ["“How are you?” tarjimasi?", ["Isming nima?", "Qalaysan?", "Qayerdansan?"], 1]], "informatics": [["Kompyuterning asosiy hisoblash qurilmasi?", ["CPU/protsessor", "monitor", "printer"], 0], ["Ma’lumotni ekranga chiqaruvchi qurilma?", ["klaviatura", "monitor", "mikrofon"], 1], ["Klaviatura nima uchun ishlatiladi?", ["matn kiritish", "ovoz chiqarish", "rasm chop etish"], 0], ["Internet nima?", ["global tarmoq", "faqat dastur", "kompyuter qismi"], 0], ["Brauzer vazifasi?", ["veb-sahifalarni ochish", "rasm chizish", "kompyuterni o‘chirish"], 0], ["Qaysi biri brauzer?", ["Chrome", "Excel", "Paint"], 0], ["1 bayt necha bit?", ["8", "10", "4"], 0], ["Fayl nomi va kengaytmasi nimani bildiradi?", ["fayl turi haqida ma’lumot", "monitor o‘lchami", "internet tezligi"], 0], ["Ctrl + C odatda nima qiladi?", ["nusxa oladi", "joylaydi", "o‘chiradi"], 0], ["Ctrl + V odatda nima qiladi?", ["nusxa oladi", "joylaydi", "saqlaydi"], 1], ["HTML nima uchun ishlatiladi?", ["veb-sahifa tuzilishi", "video montaj", "virus"], 0], ["CSS vazifasi?", ["veb-sahifani bezash", "ma’lumotni chop etish", "elektr ta’minoti"], 0], ["JavaScript veb-saytda nima qo‘shadi?", ["interaktivlik", "faqat matn", "faqat rang"], 0], ["Parol qanday bo‘lishi kerak?", ["oson topiladigan", "kuchli va maxfiy", "hamma bilan bo‘lishiladigan"], 1], ["Qaysi biri operatsion tizim?", ["Windows", "Google Search", "YouTube"], 0], ["Elektron pochta manzilida qaysi belgi bo‘ladi?", ["@", "#", "%"], 0], ["Qaysi qurilma ma’lumotni qog‘ozga chiqaradi?", ["printer", "skaner", "webkamera"], 0], ["Skaner nima qiladi?", ["qog‘ozdagi tasvirni raqamlashtiradi", "ovoz chiqaradi", "internet tarqatadi"], 0], ["Bulutli saqlash nima?", ["internetdagi serverlarda saqlash", "faqat USB", "monitor xotirasi"], 0], ["Zararli dasturdan himoyalanish yo‘li?", ["ishonchli antivirus va ehtiyotkorlik", "noma’lum fayllarni ochish", "parolni oshkor qilish"], 0]], "science": [["Yerning tabiiy yo‘ldoshi?", ["Oy", "Mars", "Quyosh"], 0], ["Suvning kimyoviy formulasi?", ["CO₂", "H₂O", "O₂"], 1], ["O‘simlik fotosintezda qaysi gazni yutadi?", ["kislorod", "karbonat angidrid", "azot"], 1], ["Inson nafas olish uchun asosan qaysi gazdan foydalanadi?", ["kislorod", "vodorod", "geliy"], 0], ["Quyosh nima?", ["yulduz", "sayyora", "yo‘ldosh"], 0], ["Yer Quyosh atrofini taxminan qancha vaqtda aylanadi?", ["24 soat", "365 kun", "30 kun"], 1], ["Suv odatdagi bosimda necha °C da muzlaydi?", ["0°C", "50°C", "100°C"], 0], ["Suv odatdagi bosimda necha °C da qaynaydi?", ["0°C", "100°C", "50°C"], 1], ["Magnit qaysi materialni tortadi?", ["temir", "yog‘och", "plastmassa"], 0], ["Odam tanasida qonni haydaydigan a’zo?", ["yurak", "o‘pka", "oshqozon"], 0], ["O‘simlikning suvni tuproqdan oluvchi qismi?", ["ildiz", "gul", "meva"], 0], ["Quyoshga eng yaqin sayyora?", ["Venera", "Merkuriy", "Mars"], 1], ["Moddaning gaz holatiga misol?", ["suv bug‘i", "muz", "tosh"], 0], ["Kuchning SI birligi?", ["Nyuton", "Joul", "Vatt"], 0], ["Tovush qaysi muhitda tarqalmaydi?", ["vakuumda", "suvda", "havoda"], 0], ["Qaysi a’zo ko‘rish uchun xizmat qiladi?", ["ko‘z", "quloq", "burun"], 0], ["Qaysi biri umurtqali hayvon?", ["baliq", "kapalak", "chuvalchang"], 0], ["Atmosferada eng ko‘p uchraydigan gaz?", ["azot", "kislorod", "karbonat angidrid"], 0], ["Oziq zanjiri odatda nimadan boshlanadi?", ["o‘simlik/produtsent", "yirtqich", "parchalovchi"], 0], ["Yerning eng tashqi qattiq qatlami?", ["yer po‘sti", "yadro", "mantiya"], 0]]};
+const subjects = [
+ {id:"math",name:"Matematika",icon:"📐",desc:"Hisoblash, misollar va mantiqiy fikrlash."},
+ {id:"uzbek",name:"Ona tili",icon:"📖",desc:"Grammatika, so‘z turkumlari va imlo."},
+ {id:"english",name:"Ingliz tili",icon:"🌍",desc:"So‘zlar, grammatika va kundalik iboralar."},
+ {id:"informatics",name:"Informatika",icon:"💻",desc:"Kompyuter, internet va dasturlash asoslari."},
+ {id:"science",name:"Tabiiy fanlar",icon:"🧪",desc:"Tabiat, fizika, biologiya va koinot."}
+];
+const cards=document.getElementById("subjectCards");
+subjects.forEach(s=>{
+ const card=document.createElement("article");card.className="card";
+ card.innerHTML=`<div class="icon">${s.icon}</div><h3>${s.name}</h3><p>${s.desc}</p><button class="start" data-subject="${s.id}">20 ta testni boshlash →</button>`;
+ cards.appendChild(card);
+});
+const quiz=document.getElementById("quiz"),quizName=document.getElementById("quizName"),counter=document.getElementById("counter"),progressFill=document.getElementById("progressFill"),questionEl=document.getElementById("question"),answersEl=document.getElementById("answers"),feedback=document.getElementById("feedback"),nextBtn=document.getElementById("nextBtn"),result=document.getElementById("result"),quizContent=document.getElementById("quizContent");
+let currentQuestions=[],currentIndex=0,score=0,answered=false,currentTitle="";
+function shuffle(arr){return [...arr].sort(()=>Math.random()-.5)}
+function startQuiz(id){
+ let subject=subjects.find(s=>s.id===id);
+ currentTitle=subject?subject.name:"Umumiy test";
+ currentQuestions=shuffle(questionBank[id]||subjects.flatMap(s=>questionBank[s.id])).slice(0,20);
+ currentIndex=0;score=0;answered=false;
+ quizName.textContent=currentTitle;quizContent.hidden=false;result.hidden=true;result.innerHTML="";
+ quiz.classList.add("active");renderQuestion();quiz.scrollIntoView({behavior:"smooth",block:"start"});
+}
+function renderQuestion(){
+ const q=currentQuestions[currentIndex];answered=false;
+ counter.textContent=`${currentIndex+1} / 20`;
+ progressFill.style.width=`${currentIndex/20*100}%`;
+ questionEl.textContent=q[0];answersEl.innerHTML="";feedback.textContent="";feedback.className="feedback";nextBtn.disabled=true;
+ ["A","B","C"].forEach((letter,i)=>{
+  const btn=document.createElement("button");btn.className="answer";
+  btn.innerHTML=`<span class="letter">${letter}</span><span>${q[1][i]}</span>`;
+  btn.addEventListener("click",()=>chooseAnswer(i));answersEl.appendChild(btn);
+ });
+}
+function chooseAnswer(selected){
+ if(answered)return;answered=true;
+ const correct=currentQuestions[currentIndex][2];
+ const buttons=[...answersEl.querySelectorAll(".answer")];
+ buttons.forEach((btn,i)=>{
+  btn.disabled=true;
+  if(i===correct)btn.classList.add("correct");
+  if(i===selected&&selected!==correct)btn.classList.add("wrong");
+ });
+ if(selected===correct){score++;feedback.textContent="To‘g‘ri! Barakalla 🎉";feedback.className="feedback good";}
+ else{feedback.textContent=`Noto‘g‘ri. To‘g‘ri javob yashil rangda ko‘rsatildi.`;feedback.className="feedback bad";}
+ nextBtn.disabled=false;
+ nextBtn.textContent=currentIndex===19?"Natijani ko‘rish →":"Keyingi savol →";
+}
+function showResult(){
+ progressFill.style.width="100%";quizContent.hidden=true;result.hidden=false;
+ const percent=Math.round(score/20*100);
+ let message=percent>=80?"Ajoyib natija! Juda yaxshi biliming bor.":percent>=50?"Yaxshi! Yana biroz mashq qilsang, yanada zo‘r bo‘ladi.":"Mashq qilishda davom et! Har bir urinish bilimni oshiradi.";
+ result.innerHTML=`<div class="result-icon">${percent>=80?"🏆":percent>=50?"🌟":"📘"}</div><h2>${score} / 20</h2><p>${percent}% to‘g‘ri javob<br>${message}</p><button class="start" id="retryBtn">Qayta ishlash ↻</button> <button class="secondary" id="backBtn">Fanlarga qaytish</button>`;
+ document.getElementById("retryBtn").addEventListener("click",()=>startQuiz(subjects.find(s=>s.name===currentTitle)?.id||"math"));
+ document.getElementById("backBtn").addEventListener("click",backToSubjects);
+}
+nextBtn.addEventListener("click",()=>{if(!answered)return;if(currentIndex<19){currentIndex++;renderQuestion();}else showResult();});
+document.getElementById("quitBtn").addEventListener("click",backToSubjects);
+function backToSubjects(){quiz.classList.remove("active");document.getElementById("subjects").scrollIntoView({behavior:"smooth"});}
+cards.addEventListener("click",e=>{const btn=e.target.closest("[data-subject]");if(btn)startQuiz(btn.dataset.subject);});
+</script>
 </body>
 </html>
